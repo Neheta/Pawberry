@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pawberry — Generate Reports</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Common CSS (All Pages) -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <!-- Page-Specific CSS -->
+  <link rel="stylesheet" href="css/pages/reports.css" />
+  <!-- Responsive CSS (Always Loaded Last) -->
+  <link rel="stylesheet" href="css/responsive.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+  <div id="navbar-mount"></div>
+
+  <div class="app-layout">
+    <div id="sidebar-mount"></div>
+
+    <main class="main-content">
+      <section id="page-reports" class="page-section active">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Generate Reports</h1>
+            <p class="page-subtitle">Build, preview, and export operational reports.</p>
+          </div>
+          <div class="date-pill">📅 Tuesday, 17 June</div>
+        </div>
+
+        <div class="grid-2-1">
+          <div class="card">
+            <div class="card-eyebrow">REPORT BUILDER</div>
+            <div class="card-title" style="margin-bottom:20px;">Choose report criteria</div>
+            <div class="report-form-grid">
+              <div class="form-group"><label>Start date</label><input type="date" class="input" value="2025-01-01" /></div>
+              <div class="form-group"><label>End date</label><input type="date" class="input" value="2026-06-17" /></div>
+              <div class="form-group"><label>Shelter</label><select class="select"><option>All shelters</option><option>Greenwood Rescue Center</option></select></div>
+              <div class="form-group"><label>Species</label><select class="select"><option>All species</option><option>Dogs</option><option>Cats</option></select></div>
+              <div class="form-group"><label>Report type</label><select class="select"><option>Adoption Summary</option><option>Boarding Summary</option></select></div>
+              <div class="form-group"><label>Application status</label><select class="select"><option>All statuses</option><option>Approved</option><option>Pending</option></select></div>
+            </div>
+            <button class="btn btn-primary btn-full" onclick="generateReportAction()">📄 Generate report</button>
+          </div>
+
+          <div class="card report-status-card">
+            <div class="report-icon-lg">📄</div>
+            <div>
+              <h3 id="reportStatusTitle" style="font-size:18px;margin-bottom:6px;">Build a custom report</h3>
+              <p id="reportStatusSub" class="rank-sub">Select filters and generate a structured report to preview, print, or export.</p>
+            </div>
+            <div id="reportReadyBox" class="report-ready-box" style="display:none;">
+              <div class="rank-sub">Adoption Summary</div>
+              <strong style="font-size:18px;">2,663 records</strong>
+              <div class="rank-sub">Generated just now</div>
+            </div>
+            <button id="btnPreviewReport" class="btn btn-outline btn-full" disabled onclick="openReportPreview()">👁 Preview report</button>
+            <button class="btn btn-outline btn-full" onclick="downloadReportPDF()">⬇ Download PDF</button>
+            <button class="btn btn-outline btn-full" onclick="printReport()">🖨 Print report</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal: Report Preview (Printable & Exportable as PDF) -->
+  <div class="modal-overlay" id="modalReportPreview">
+    <div class="modal-box lg">
+      <div class="modal-header no-print">
+        <div><div class="modal-eyebrow">PAWBERRY ADMIN</div><h2 class="modal-title">Report preview</h2></div>
+        <button class="modal-close" onclick="closeModal('modalReportPreview')">✕</button>
+      </div>
+
+      <div id="printable-report-area">
+        <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e2e8f0;padding-bottom:16px;margin-bottom:20px;">
+          <div class="brand-logo"><span class="brand-icon">🐾</span><span>pawberry</span></div>
+          <div style="text-align:right;">
+            <div class="card-eyebrow">ADOPTION SUMMARY</div>
+            <h3 style="font-size:18px;">Platform Adoption Report</h3>
+            <div class="rank-sub">01 January 2025 – 17 June 2026</div>
+          </div>
+        </div>
+        <div class="grid-3" style="grid-template-columns:repeat(4,1fr);margin-bottom:20px;">
+          <div style="background:#f8fafc;padding:14px;border-radius:10px;"><div class="rank-sub">Total applications</div><strong style="font-size:20px;">2,663</strong></div>
+          <div style="background:#f8fafc;padding:14px;border-radius:10px;"><div class="rank-sub">Approved</div><strong style="font-size:20px;">2,184</strong></div>
+          <div style="background:#f8fafc;padding:14px;border-radius:10px;"><div class="rank-sub">Success rate</div><strong style="font-size:20px;">82%</strong></div>
+          <div style="background:#f8fafc;padding:14px;border-radius:10px;"><div class="rank-sub">Avg approval</div><strong style="font-size:20px;">8.2 days</strong></div>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead><tr><th>ID</th><th>Adopter</th><th>Pet</th><th>Species</th><th>Shelter</th><th>Status</th><th>Date</th></tr></thead>
+            <tbody id="reportPreviewRows"></tbody>
+          </table>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:#94a3b8;margin-top:18px;">
+          <span>Generated by pawberry admin · Olivia Chen</span>
+          <span>17 June 2026, 10:24 AM</span>
+        </div>
+      </div>
+
+      <div class="modal-footer no-print">
+        <button class="btn btn-outline" onclick="closeModal('modalReportPreview')">Close</button>
+        <button class="btn btn-outline" onclick="printReport()">🖨 Print</button>
+        <button class="btn btn-primary" onclick="downloadReportPDF()">⬇ Download PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/layout.js"></script>
+  <script>renderLayout('reports');</script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

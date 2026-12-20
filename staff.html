@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pawberry — Manage Staff</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Common CSS (All Pages) -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <!-- Responsive CSS (Always Loaded Last) -->
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div id="navbar-mount"></div>
+
+  <div class="app-layout">
+    <div id="sidebar-mount"></div>
+
+    <main class="main-content">
+      <section id="page-staff" class="page-section active">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Manage Staff</h1>
+            <p class="page-subtitle">Manage shelter staff accounts and assignments.</p>
+          </div>
+          <div class="date-pill">📅 Tuesday, 17 June</div>
+        </div>
+
+        <div class="section-toolbar">
+          <div>
+            <strong style="font-size:15px;">48 staff members</strong>
+            <div class="rank-sub">5 currently inactive</div>
+          </div>
+          <button class="btn btn-primary" onclick="openModal('modalAddStaff')">+ Add staff</button>
+        </div>
+
+        <div class="card">
+          <div class="section-toolbar">
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="staffSearch" class="input" placeholder="Search name or email" oninput="renderStaff()" />
+            </div>
+            <select id="staffShelterFilter" class="select" style="width:auto;" onchange="renderStaff()">
+              <option value="ALL">All shelters</option>
+              <option value="Greenwood Rescue Center">Greenwood Rescue Center</option>
+              <option value="Happy Paws Haven">Happy Paws Haven</option>
+              <option value="Oakridge Animal Shelter">Oakridge Animal Shelter</option>
+              <option value="Second Chance Collective">Second Chance Collective</option>
+              <option value="Safe Tails Society">Safe Tails Society</option>
+            </select>
+            <button class="btn btn-outline" onclick="showToast('More filters opened (demo)')">▽ More filters</button>
+          </div>
+
+          <div class="table-container">
+            <table>
+              <thead><tr><th>Name</th><th>Email</th><th>Assigned Shelter</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="staffTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal: Add Staff -->
+  <div class="modal-overlay" id="modalAddStaff">
+    <div class="modal-box sm">
+      <div class="modal-header">
+        <div><div class="modal-eyebrow">PAWBERRY ADMIN</div><h2 class="modal-title">Create staff account</h2></div>
+        <button class="modal-close" onclick="closeModal('modalAddStaff')">✕</button>
+      </div>
+      <form onsubmit="handleAddStaff(event)">
+        <div class="form-group" style="margin-bottom:14px;"><label>Full name</label><input id="addStaffName" class="input" required /></div>
+        <div class="form-group" style="margin-bottom:14px;"><label>Email address</label><input id="addStaffEmail" type="email" class="input" required /></div>
+        <div class="form-group" style="margin-bottom:14px;"><label>Assigned shelter</label><select id="addStaffShelter" class="select"><option>Greenwood Rescue Center</option><option>Happy Paws Haven</option><option>Oakridge Animal Shelter</option><option>Second Chance Collective</option><option>Safe Tails Society</option></select></div>
+        <div class="form-group"><label>Role</label><select id="addStaffRole" class="select"><option>Care Coordinator</option><option>Shelter Manager</option><option>Adoption Officer</option><option>Veterinary Liaison</option></select></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modalAddStaff')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Staff -->
+  <div class="modal-overlay" id="modalEditStaff">
+    <div class="modal-box sm">
+      <div class="modal-header">
+        <div><div class="modal-eyebrow">PAWBERRY ADMIN</div><h2 class="modal-title">Edit staff member</h2></div>
+        <button class="modal-close" onclick="closeModal('modalEditStaff')">✕</button>
+      </div>
+      <form onsubmit="handleEditStaff(event)">
+        <div class="form-group" style="margin-bottom:14px;"><label>Full name</label><input id="editStaffName" class="input" required /></div>
+        <div class="form-group" style="margin-bottom:14px;"><label>Email address</label><input id="editStaffEmail" type="email" class="input" required /></div>
+        <div class="form-group" style="margin-bottom:14px;"><label>Assigned shelter</label><select id="editStaffShelter" class="select"><option>Greenwood Rescue Center</option><option>Happy Paws Haven</option><option>Oakridge Animal Shelter</option><option>Second Chance Collective</option><option>Safe Tails Society</option></select></div>
+        <div class="form-group"><label>Role</label><select id="editStaffRole" class="select"><option>Shelter Manager</option><option>Care Coordinator</option><option>Adoption Officer</option><option>Veterinary Liaison</option></select></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modalEditStaff')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Deactivate Staff -->
+  <div class="modal-overlay" id="modalDeactivateStaff">
+    <div class="modal-box sm">
+      <div class="modal-header">
+        <div><div class="modal-eyebrow">PAWBERRY ADMIN</div><h2 class="modal-title">Deactivate staff account?</h2></div>
+        <button class="modal-close" onclick="closeModal('modalDeactivateStaff')">✕</button>
+      </div>
+      <p class="page-subtitle">This staff member will lose access to shelter tools straight away. Their care logs and records stay in place, and you can reactivate the account later.</p>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('modalDeactivateStaff')">Cancel</button>
+        <button class="btn btn-danger" onclick="confirmDeactivateStaff()">Deactivate account</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/layout.js"></script>
+  <script>renderLayout('staff');</script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

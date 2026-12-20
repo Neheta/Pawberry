@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pawberry — Manage Users</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Common CSS (All Pages) -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <!-- Responsive CSS (Always Loaded Last) -->
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div id="navbar-mount"></div>
+
+  <div class="app-layout">
+    <div id="sidebar-mount"></div>
+
+    <main class="main-content">
+      <section id="page-users" class="page-section active">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Manage Users</h1>
+            <p class="page-subtitle">Review and manage every pawberry account.</p>
+          </div>
+          <div class="date-pill">📅 Tuesday, 17 June</div>
+        </div>
+
+        <div class="section-toolbar">
+          <div>
+            <strong style="font-size:15px;">1,420 registered users</strong>
+            <div class="rank-sub">+96 joined in the last 30 days</div>
+          </div>
+          <button class="btn btn-outline" onclick="exportUsersCSV()">⬇ Export users</button>
+        </div>
+
+        <div class="card">
+          <div class="section-toolbar">
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="userSearch" class="input" placeholder="Search users" oninput="renderUsers()" />
+            </div>
+            <select id="userRoleFilter" class="select" style="width:auto;" onchange="renderUsers()">
+              <option value="ALL">All roles</option>
+              <option value="ADOPTER">Adopter</option>
+              <option value="SHELTER STAFF">Shelter Staff</option>
+              <option value="ADMIN">Admin</option>
+            </select>
+          </div>
+
+          <div class="table-container">
+            <table>
+              <thead><tr><th>User Name</th><th>Email</th><th>Role</th><th>Registration Date</th><th>Account Status</th><th>Actions</th></tr></thead>
+              <tbody id="usersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal: User Account -->
+  <div class="modal-overlay" id="modalUserAccount">
+    <div class="modal-box sm">
+      <div class="modal-header">
+        <div><div class="modal-eyebrow">PAWBERRY ADMIN</div><h2 class="modal-title">User account</h2></div>
+        <button class="modal-close" onclick="closeModal('modalUserAccount')">✕</button>
+      </div>
+      <div style="background:#f8fafc;border-radius:12px;padding:16px;display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
+        <div class="cell-flex">
+          <div class="shelter-initials" style="width:46px;height:46px;font-size:15px;" id="userModalCode">ET</div>
+          <div><strong id="userModalName">Emma Thompson</strong><div class="rank-sub" id="userModalEmail">emma.t@email.com</div></div>
+        </div>
+        <span class="badge active" id="userModalBadge">ACTIVE</span>
+      </div>
+      <div class="detail-grid-box">
+        <div class="detail-cell"><label>Role</label><strong id="userModalRole">Adopter</strong></div>
+        <div class="detail-cell"><label>Joined</label><strong id="userModalJoined">12 Jun 2025</strong></div>
+        <div class="detail-cell"><label>Applications</label><strong id="userModalApps">4 total · 2 approved</strong></div>
+        <div class="detail-cell"><label>Last active</label><strong id="userModalLastActive">Today at 9:42 AM</strong></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('modalUserAccount')">Close</button>
+        <button id="userModalActionBtn" class="btn btn-danger-soft" onclick="toggleUserStatus()">Suspend account</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/layout.js"></script>
+  <script>renderLayout('users');</script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pawberry — Boarding Overview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Common CSS (All Pages) -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <!-- Responsive CSS (Always Loaded Last) -->
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div id="navbar-mount"></div>
+
+  <div class="app-layout">
+    <div id="sidebar-mount"></div>
+
+    <main class="main-content">
+      <section id="page-boarding" class="page-section active">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Boarding Overview</h1>
+            <p class="page-subtitle">Monitor boarding stays across partner shelters.</p>
+          </div>
+          <div class="date-pill">📅 Tuesday, 17 June</div>
+        </div>
+
+        <div class="grid-3">
+          <div class="kpi-card blue">
+            <div class="kpi-top"><span class="kpi-label">Active Boarding Pets</span><span class="kpi-icon-box">🐾</span></div>
+            <div class="kpi-value">19</div>
+            <div class="kpi-meta">Across 12 shelters</div>
+          </div>
+          <div class="kpi-card yellow">
+            <div class="kpi-top"><span class="kpi-label">Pending Requests</span><span class="kpi-icon-box">📋</span></div>
+            <div class="kpi-value">8</div>
+            <div class="kpi-meta">3 arriving this week</div>
+          </div>
+          <div class="kpi-card pink">
+            <div class="kpi-top"><span class="kpi-label">Completed Stays</span><span class="kpi-icon-box">✓</span></div>
+            <div class="kpi-value">147</div>
+            <div class="kpi-meta">This calendar year</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-toolbar">
+            <select id="boardingShelterFilter" class="select" style="width:auto;" onchange="renderBoarding()">
+              <option value="ALL">All shelters</option>
+              <option value="Greenwood Rescue Center">Greenwood Rescue Center</option>
+              <option value="Happy Paws Haven">Happy Paws Haven</option>
+              <option value="Oakridge Animal Shelter">Oakridge Animal Shelter</option>
+              <option value="Safe Tails Society">Safe Tails Society</option>
+              <option value="Second Chance Collective">Second Chance Collective</option>
+            </select>
+            <select id="boardingStatusFilter" class="select" style="width:auto;" onchange="renderBoarding()">
+              <option value="ALL">All statuses</option>
+              <option value="CURRENTLY BOARDING">Currently Boarding</option>
+              <option value="PENDING">Pending</option>
+              <option value="COMPLETED">Completed</option>
+            </select>
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="boardingSearch" class="input" placeholder="Search pet, owner or ID" oninput="renderBoarding()" />
+            </div>
+            <span id="boardingCount" style="font-size:13px;color:#475569;font-weight:500;">5 requests found</span>
+          </div>
+
+          <div class="table-container">
+            <table>
+              <thead><tr><th>Request ID</th><th>Pet</th><th>Owner</th><th>Shelter</th><th>Check-in / Out</th><th>Care Notes</th><th>Status</th></tr></thead>
+              <tbody id="boardingTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/layout.js"></script>
+  <script>renderLayout('boarding');</script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

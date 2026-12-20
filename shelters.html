@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pawberry — Manage Shelters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Common CSS (All Pages) -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <!-- Page-Specific CSS -->
+  <link rel="stylesheet" href="css/pages/shelters.css" />
+  <!-- Responsive CSS (Always Loaded Last) -->
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div id="navbar-mount"></div>
+
+  <div class="app-layout">
+    <div id="sidebar-mount"></div>
+
+    <main class="main-content">
+      <section id="page-shelters" class="page-section active">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Manage Shelters</h1>
+            <p class="page-subtitle">Oversee shelter partners and their teams.</p>
+          </div>
+          <div class="date-pill">📅 Tuesday, 17 June</div>
+        </div>
+
+        <div class="section-toolbar">
+          <div>
+            <strong style="font-size:15px;">86 verified shelters</strong>
+            <div class="rank-sub">Trusted partners across 24 states</div>
+          </div>
+          <div class="toolbar-actions">
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="shelterSearch" class="input" placeholder="Search shelters" oninput="renderShelters()" />
+            </div>
+            <button class="btn btn-primary" onclick="openModal('modalAddShelter')">+ Add shelter</button>
+          </div>
+        </div>
+
+        <div class="grid-3" id="sheltersGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal: Add Shelter -->
+  <div class="modal-overlay" id="modalAddShelter">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div><div class="modal-eyebrow">PAWBERRY ADMIN</div><h2 class="modal-title">Add a new shelter</h2></div>
+        <button class="modal-close" onclick="closeModal('modalAddShelter')">✕</button>
+      </div>
+      <form onsubmit="handleAddShelter(event)">
+        <div class="report-form-grid">
+          <div class="form-group"><label>Shelter name</label><input id="addShelterName" class="input" placeholder="e.g. Northside Pet Haven" required /></div>
+          <div class="form-group"><label>Location</label><input id="addShelterLocation" class="input" placeholder="City, State" required /></div>
+          <div class="form-group"><label>Contact number</label><input id="addShelterPhone" class="input" placeholder="(000) 000-0000" /></div>
+          <div class="form-group"><label>Email address</label><input id="addShelterEmail" type="email" class="input" placeholder="hello@shelter.org" required /></div>
+          <div class="form-group"><label>Operating hours</label><input id="addShelterHours" class="input" value="Mon–Sat, 8:00 AM – 6:00 PM" /></div>
+          <div class="form-group"><label>Shelter capacity</label><input id="addShelterCapacity" type="number" class="input" value="60" /></div>
+        </div>
+        <div class="form-group"><label>About shelter</label><textarea id="addShelterAbout" class="textarea">A dedicated partner providing compassionate care and helping pets find loving homes.</textarea></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modalAddShelter')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add shelter</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Shelter Details -->
+  <div class="modal-overlay" id="modalShelterDetails">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div><div class="modal-eyebrow">PAWBERRY ADMIN</div><h2 class="modal-title" id="detailShelterTitle">Shelter Name</h2></div>
+        <button class="modal-close" onclick="closeModal('modalShelterDetails')">✕</button>
+      </div>
+      <div style="background:#e8f4ec;border-radius:12px;padding:18px;display:flex;align-items:center;gap:16px;margin-bottom:20px;">
+        <div class="shelter-initials" id="detailShelterCode">GR</div>
+        <div>
+          <span class="badge active" style="margin-bottom:6px;">ACTIVE</span>
+          <div style="font-weight:600;font-size:16px;" id="detailShelterLocation">Portland, OR</div>
+          <div class="rank-sub" id="detailShelterSince">Verified pawberry partner</div>
+        </div>
+      </div>
+      <div class="grid-1-1">
+        <div>
+          <h4 style="margin-bottom:8px;">About this shelter</h4>
+          <p class="rank-sub" id="detailShelterAbout" style="margin-bottom:16px;"></p>
+          <div class="shelter-meta">
+            <div><strong>Address:</strong> <span id="detailShelterAddress"></span></div>
+            <div><strong>Phone:</strong> <span id="detailShelterPhone"></span></div>
+            <div><strong>Email:</strong> <span id="detailShelterEmail"></span></div>
+            <div><strong>Hours:</strong> <span id="detailShelterHours"></span></div>
+          </div>
+        </div>
+        <div>
+          <h4 style="margin-bottom:12px;">Assigned staff</h4>
+          <div class="cell-flex" style="margin-bottom:12px;"><div class="table-avatar">MR</div><div><strong>Maya Rodriguez</strong><div class="rank-sub">Shelter Manager</div></div></div>
+          <div class="cell-flex" style="margin-bottom:12px;"><div class="table-avatar">TM</div><div><strong>Theo Morgan</strong><div class="rank-sub">Care Coordinator</div></div></div>
+          <div class="cell-flex"><div class="table-avatar">NP</div><div><strong>Nina Patel</strong><div class="rank-sub">Adoption Officer</div></div></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('modalShelterDetails')">Close</button>
+        <button class="btn btn-primary" onclick="closeModal('modalShelterDetails'); openManageShelterStaff(activeModalTargetId);">Manage staff</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Shelter -->
+  <div class="modal-overlay" id="modalEditShelter">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div><div class="modal-eyebrow">PAWBERRY ADMIN</div><h2 class="modal-title">Edit shelter</h2></div>
+        <button class="modal-close" onclick="closeModal('modalEditShelter')">✕</button>
+      </div>
+      <form onsubmit="handleEditShelter(event)">
+        <div class="report-form-grid">
+          <div class="form-group"><label>Shelter name</label><input id="editShelterName" class="input" required /></div>
+          <div class="form-group"><label>Location</label><input id="editShelterLocation" class="input" required /></div>
+          <div class="form-group"><label>Contact number</label><input id="editShelterPhone" class="input" /></div>
+          <div class="form-group"><label>Email address</label><input id="editShelterEmail" type="email" class="input" required /></div>
+          <div class="form-group"><label>Operating hours</label><input id="editShelterHours" class="input" /></div>
+          <div class="form-group"><label>Shelter capacity</label><input id="editShelterCapacity" type="number" class="input" /></div>
+        </div>
+        <div class="form-group"><label>About shelter</label><textarea id="editShelterAbout" class="textarea"></textarea></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modalEditShelter')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Deactivate Shelter -->
+  <div class="modal-overlay" id="modalDeactivateShelter">
+    <div class="modal-box sm">
+      <div class="modal-header">
+        <div><div class="modal-eyebrow">PAWBERRY ADMIN</div><h2 class="modal-title">Deactivate shelter?</h2></div>
+        <button class="modal-close" onclick="closeModal('modalDeactivateShelter')">✕</button>
+      </div>
+      <p class="page-subtitle" id="deactivateShelterText"></p>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('modalDeactivateShelter')">Cancel</button>
+        <button class="btn btn-danger" onclick="confirmDeactivateShelter()">Deactivate shelter</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Manage Shelter Staff -->
+  <div class="modal-overlay" id="modalManageShelterStaff">
+    <div class="modal-box sm">
+      <div class="modal-header">
+        <div><div class="modal-eyebrow">PAWBERRY ADMIN</div><h2 class="modal-title" id="manageStaffModalTitle">Manage staff</h2></div>
+        <button class="modal-close" onclick="closeModal('modalManageShelterStaff')">✕</button>
+      </div>
+      <p class="rank-sub" style="margin-bottom:16px;">Choose who works at this shelter. Assigned staff can manage its pets, applications and care logs.</p>
+      <div id="shelterStaffAssignList"></div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('modalManageShelterStaff')">Cancel</button>
+        <button class="btn btn-primary" onclick="closeModal('modalManageShelterStaff'); showToast('Staff assignments saved!');">Save changes</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/layout.js"></script>
+  <script>renderLayout('shelters');</script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pawberry — Overview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Common CSS (All Pages) -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <!-- Page-Specific CSS -->
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <!-- Responsive CSS (Always Loaded Last) -->
+  <link rel="stylesheet" href="css/responsive.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div id="navbar-mount"></div>
+
+  <div class="app-layout">
+    <div id="sidebar-mount"></div>
+
+    <main class="main-content">
+      <section id="page-overview" class="page-section active">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Good morning, Olivia</h1>
+            <p class="page-subtitle">Here's what's happening across pawberry today.</p>
+          </div>
+          <div class="date-pill">📅 Sunday, 15 NOV</div>
+        </div>
+
+        <!-- 9 KPI Stat Cards -->
+        <div class="grid-3">
+          <div class="kpi-card pink">
+            <div class="kpi-top"><span class="kpi-label">Total Users</span><span class="kpi-icon-box">👥</span></div>
+            <div class="kpi-value">1,420</div>
+            <div class="kpi-meta">+8.4% this month</div>
+          </div>
+          <div class="kpi-card blue">
+            <div class="kpi-top"><span class="kpi-label">Total Adopters</span><span class="kpi-icon-box">🐾</span></div>
+            <div class="kpi-value">1,280</div>
+            <div class="kpi-meta">90% of all users</div>
+          </div>
+          <div class="kpi-card yellow">
+            <div class="kpi-top"><span class="kpi-label">Shelter Staff</span><span class="kpi-icon-box">👤</span></div>
+            <div class="kpi-value">48</div>
+            <div class="kpi-meta">Across 86 shelters</div>
+          </div>
+          <div class="kpi-card purple">
+            <div class="kpi-top"><span class="kpi-label">Total Shelters</span><span class="kpi-icon-box">🏢</span></div>
+            <div class="kpi-value">86</div>
+            <div class="kpi-meta">+4 this quarter</div>
+          </div>
+          <div class="kpi-card blue">
+            <div class="kpi-top"><span class="kpi-label">Total Pets</span><span class="kpi-icon-box">🐶</span></div>
+            <div class="kpi-value">540</div>
+            <div class="kpi-meta">All registered pets</div>
+          </div>
+          <div class="kpi-card green">
+            <div class="kpi-top"><span class="kpi-label">Available Pets</span><span class="kpi-icon-box">✓</span></div>
+            <div class="kpi-value">312</div>
+            <div class="kpi-meta">Ready for adoption</div>
+          </div>
+          <div class="kpi-card pink">
+            <div class="kpi-top"><span class="kpi-label">Adopted Pets</span><span class="kpi-icon-box">📈</span></div>
+            <div class="kpi-value">228</div>
+            <div class="kpi-meta">42% placement rate</div>
+          </div>
+          <div class="kpi-card yellow">
+            <div class="kpi-top"><span class="kpi-label">Pending Applications</span><span class="kpi-icon-box">📋</span></div>
+            <div class="kpi-value">34</div>
+            <div class="kpi-meta">8 need review</div>
+          </div>
+          <div class="kpi-card blue">
+            <div class="kpi-top"><span class="kpi-label">Active Boarding</span><span class="kpi-icon-box">📅</span></div>
+            <div class="kpi-value">19</div>
+            <div class="kpi-meta">Across 12 shelters</div>
+          </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="grid-2-1">
+          <div class="card">
+            <div class="card-header-row">
+              <div>
+                <div class="card-eyebrow">ADOPTION ACTIVITY</div>
+                <div class="card-title">Monthly adoptions</div>
+              </div>
+              <select class="select" style="width:auto;">
+                <option>Last 12 months</option>
+                <option>Last 6 months</option>
+              </select>
+            </div>
+            <div class="chart-wrapper"><canvas id="overviewLineChart"></canvas></div>
+          </div>
+
+          <div class="card">
+            <div class="card-eyebrow">ALL REGISTERED PETS</div>
+            <div class="card-title" style="margin-bottom:20px;">Species distribution</div>
+            <div class="donut-wrapper">
+              <canvas id="overviewDonutChart"></canvas>
+              <div class="donut-center-text"><strong>540</strong><span>pets</span></div>
+            </div>
+            <div class="chart-legend-row">
+              <span><i class="legend-dot" style="background:#23384a"></i>Dogs <strong>54%</strong></span>
+              <span><i class="legend-dot" style="background:#e8a59e"></i>Cats <strong>34%</strong></span>
+              <span><i class="legend-dot" style="background:#ecc874"></i>Other <strong>12%</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Adoption Status & Top Shelter Performance & Application -->
+        <div class="grid-1-1">
+          <div class="card">
+            <div class="card-eyebrow">APPLICATIONS</div>
+            <div class="card-title" style="margin-bottom:20px;">Adoption status</div>
+            <div class="progress-list">
+              <div>
+                <div class="progress-header"><span>Approved</span><strong>68%</strong></div>
+                <div class="progress-track"><div class="progress-fill green" style="width:68%"></div></div>
+              </div>
+              <div>
+                <div class="progress-header"><span>Pending</span><strong>21%</strong></div>
+                <div class="progress-track"><div class="progress-fill yellow" style="width:21%"></div></div>
+              </div>
+              <div>
+                <div class="progress-header"><span>Rejected</span><strong>11%</strong></div>
+                <div class="progress-track"><div class="progress-fill red" style="width:11%"></div></div>
+              </div>
+            </div>
+          </div>
+          <!-- THIS MONTHS -->
+
+          <div class="card">
+            <div class="card-eyebrow">THIS MONTH</div>
+            <div class="card-title" style="margin-bottom:20px;">Top shelter performance</div>
+            <div class="rank-list">
+              <div class="rank-item">
+                <div class="rank-left"><div class="rank-num">1</div><div><div class="rank-title">Greenwood Rescue Center</div><div class="rank-sub">31 successful adoptions</div></div></div>
+                <span class="rank-score">92%</span>
+              </div>
+              <div class="rank-item">
+                <div class="rank-left"><div class="rank-num">2</div><div><div class="rank-title">Happy Paws Haven</div><div class="rank-sub">27 successful adoptions</div></div></div>
+                <span class="rank-score">88%</span>
+              </div>
+              <div class="rank-item">
+                <div class="rank-left"><div class="rank-num">3</div><div><div class="rank-title">Oakridge Animal Shelter</div><div class="rank-sub">24 successful adoptions</div></div></div>
+                <span class="rank-score">84%</span>
+              </div>
+              <div class="rank-item">
+                <div class="rank-left"><div class="rank-num">4</div><div><div class="rank-title">Second Chance Collective</div><div class="rank-sub">19 successful adoptions</div></div></div>
+                <span class="rank-score">79%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Activities -->
+        <div class="card" style="margin-bottom:24px;">
+          <div class="card-header-row">
+            <div>
+              <div class="card-eyebrow">LIVE UPDATES</div>
+              <div class="card-title">Recent activities</div>
+            </div>
+            <button class="action-link" onclick="window.location.href='notifications.html'">View all</button>
+          </div>
+          <div class="activity-grid">
+            <div class="activity-item">
+              <div class="activity-left"><div class="activity-icon" style="background:#edf8f1;">🐾</div><div><strong>Application approved</strong><div class="rank-sub">Emma Thompson was approved to adopt Milo.</div></div></div>
+              <span class="rank-sub">8 min ago</span>
+            </div>
+            <div class="activity-item">
+              <div class="activity-left"><div class="activity-icon" style="background:#eef6fc;">🏢</div><div><strong>New shelter joined</strong><div class="rank-sub">Safe Tails Society completed verification.</div></div></div>
+              <span class="rank-sub">42 min ago</span>
+            </div>
+            <div class="activity-item">
+              <div class="activity-left"><div class="activity-icon" style="background:#fef7ea;">📅</div><div><strong>Boarding request</strong><div class="rank-sub">Luna's boarding request is awaiting review.</div></div></div>
+              <span class="rank-sub">1 hr ago</span>
+            </div>
+            <div class="activity-item">
+              <div class="activity-left"><div class="activity-icon" style="background:#fdf0ee;">🐶</div><div><strong>Pet profile added</strong><div class="rank-sub">Greenwood Rescue added Pepper.</div></div></div>
+              <span class="rank-sub">3 hrs ago</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Boarding Requests Table -->
+        <div class="card">
+          <div class="card-header-row">
+            <div>
+              <div class="card-eyebrow">LATEST STAYS</div>
+              <div class="card-title">Recent boarding requests</div>
+            </div>
+            <button class="action-link" onclick="window.location.href='boarding.html'">View boarding</button>
+          </div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr><th>Request ID</th><th>Pet</th><th>Owner</th><th>Shelter</th><th>Check-in / Out</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>BR-2051</strong></td><td><div class="cell-flex"><div class="pet-icon-circle">🐾</div><strong>Milo</strong></div></td><td>Emma Thompson</td><td>Greenwood Rescue Center</td><td>14 Jun – 21 Jun</td><td><span class="badge boarding">CURRENTLY BOARDING</span></td></tr>
+                <tr><td><strong>BR-2050</strong></td><td><div class="cell-flex"><div class="pet-icon-circle">🐾</div><strong>Luna</strong></div></td><td>Sophia Bennett</td><td>Happy Paws Haven</td><td>18 Jun – 24 Jun</td><td><span class="badge pending">PENDING</span></td></tr>
+                <tr><td><strong>BR-2047</strong></td><td><div class="cell-flex"><div class="pet-icon-circle">🐾</div><strong>Archie</strong></div></td><td>Liam Carter</td><td>Oakridge Animal Shelter</td><td>10 Jun – 16 Jun</td><td><span class="badge completed">COMPLETED</span></td></tr>
+                <tr><td><strong>BR-2044</strong></td><td><div class="cell-flex"><div class="pet-icon-circle">🐾</div><strong>Coco</strong></div></td><td>Ava Martin</td><td>Safe Tails Society</td><td>12 Jun – 20 Jun</td><td><span class="badge boarding">CURRENTLY BOARDING</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/layout.js"></script>
+  <script>renderLayout('overview');</script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

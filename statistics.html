@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pawberry — Adoption Statistics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Common CSS (All Pages) -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <!-- Page-Specific CSS -->
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <!-- Responsive CSS (Always Loaded Last) -->
+  <link rel="stylesheet" href="css/responsive.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div id="navbar-mount"></div>
+
+  <div class="app-layout">
+    <div id="sidebar-mount"></div>
+
+    <main class="main-content">
+      <section id="page-statistics" class="page-section active">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Adoption Statistics</h1>
+            <p class="page-subtitle">Understand adoption outcomes across the platform.</p>
+          </div>
+          <div class="date-pill">📅 Tuesday, 17 June</div>
+        </div>
+
+        <div class="filter-banner">
+          <div class="filter-banner-left">
+            <strong>▽ View insights for</strong>
+            <select class="select" style="width:auto;"><option>Last 12 months</option><option>Last 6 months</option></select>
+            <select class="select" style="width:auto;"><option>All shelters</option><option>Greenwood Rescue Center</option></select>
+          </div>
+          <span class="rank-sub">Updated 4 minutes ago</span>
+        </div>
+
+        <div class="grid-3">
+          <div class="kpi-card pink">
+            <div class="kpi-top"><span class="kpi-label">Total Adoptions</span><span class="kpi-icon-box">🐾</span></div>
+            <div class="kpi-value">2,184</div>
+            <div class="kpi-meta">↑ 12.4% vs previous period</div>
+          </div>
+          <div class="kpi-card blue">
+            <div class="kpi-top"><span class="kpi-label">Success Rate</span><span class="kpi-icon-box">📈</span></div>
+            <div class="kpi-value">82%</div>
+            <div class="kpi-meta">↑ 3.2 percentage points</div>
+          </div>
+          <div class="kpi-card yellow">
+            <div class="kpi-top"><span class="kpi-label">Avg. Approval Time</span><span class="kpi-icon-box">📅</span></div>
+            <div class="kpi-value">8.2 days</div>
+            <div class="kpi-meta">1.4 days faster</div>
+          </div>
+        </div>
+
+        <div class="grid-2-1">
+          <div class="card">
+            <div class="card-eyebrow">LAST 12 MONTHS · ALL SHELTERS</div>
+            <div class="card-title" style="margin-bottom:20px;">Monthly adoption trends</div>
+            <div class="chart-wrapper"><canvas id="statsBarChart"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-eyebrow">BY SPECIES</div>
+            <div class="card-title" style="margin-bottom:20px;">Species-wise adoptions</div>
+            <div class="donut-wrapper">
+              <canvas id="statsDonutChart"></canvas>
+              <div class="donut-center-text"><strong>2,184</strong><span>adoptions</span></div>
+            </div>
+            <div class="chart-legend-row">
+              <span><i class="legend-dot" style="background:#23384a"></i>Dogs <strong>1,245</strong></span>
+              <span><i class="legend-dot" style="background:#e8a59e"></i>Cats <strong>764</strong></span>
+              <span><i class="legend-dot" style="background:#ecc874"></i>Other <strong>175</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2-1">
+          <div class="card">
+            <div class="card-eyebrow">PARTNER COMPARISON</div>
+            <div class="card-title" style="margin-bottom:20px;">Shelter-wise performance</div>
+            <div class="progress-list">
+              <div><div class="progress-header"><span>Greenwood Rescue Center</span><strong>286</strong></div><div class="progress-track"><div class="progress-fill blue" style="width:94%"></div></div></div>
+              <div><div class="progress-header"><span>Happy Paws Haven</span><strong>251</strong></div><div class="progress-track"><div class="progress-fill blue" style="width:84%"></div></div></div>
+              <div><div class="progress-header"><span>Oakridge Animal Shelter</span><strong>229</strong></div><div class="progress-track"><div class="progress-fill blue" style="width:76%"></div></div></div>
+              <div><div class="progress-header"><span>Second Chance Collective</span><strong>204</strong></div><div class="progress-track"><div class="progress-fill blue" style="width:68%"></div></div></div>
+              <div><div class="progress-header"><span>Willow Creek Rescue</span><strong>183</strong></div><div class="progress-track"><div class="progress-fill blue" style="width:60%"></div></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-eyebrow">APPLICATIONS</div>
+            <div class="card-title">Decision outcomes</div>
+            <div style="text-align:center;margin:20px 0;">
+              <div style="font-size:32px;font-weight:700;">2,663</div>
+              <div class="rank-sub">Total reviewed</div>
+            </div>
+            <div class="progress-list">
+              <div><div class="progress-header"><span>Approved</span><strong>82%</strong></div><div class="progress-track"><div class="progress-fill green" style="width:82%"></div></div></div>
+              <div><div class="progress-header"><span>Pending</span><strong>11%</strong></div><div class="progress-track"><div class="progress-fill yellow" style="width:11%"></div></div></div>
+              <div><div class="progress-header"><span>Rejected</span><strong>7%</strong></div><div class="progress-track"><div class="progress-fill red" style="width:7%"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/layout.js"></script>
+  <script>renderLayout('statistics');</script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
