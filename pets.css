@@ -1,0 +1,200 @@
+/* Page-specific styles: Pet profiles */
+
+.input-1 {
+  flex: 1 1 280px;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: 0 20px;
+  border: 1px solid #E5D9CC;
+  border-radius: 999px;
+  background: #FFFFFF;
+  font-family: inherit;
+  font-size: 15px;
+  color: #23324A;
+}
+
+.div-1 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.article-1 {
+  flex: 1 1 230px;
+  max-width: 320px;
+  box-sizing: border-box;
+  background: #FFFFFF;
+  border: 1px solid #F1E7DC;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.div-2 {
+  position: relative;
+  height: 170px;
+  background: #F3D9B9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: #52627A;
+}
+
+.span-1 {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #E3F2E8;
+  color: #1F5C3A;
+}
+
+.div-3 {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.div-4 {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.a-1 {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: #2F4A68;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.a-2 {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  border: 1px solid #2F4A68;
+  color: #2F4A68;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.div-5 {
+  position: relative;
+  height: 170px;
+  background: #D9D6EE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: #52627A;
+}
+
+.span-2 {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #FFF0D6;
+  color: #7A4B00;
+}
+
+.div-6 {
+  position: relative;
+  height: 170px;
+  background: #E8D5C4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: #52627A;
+}
+
+.span-3 {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #FBE4E6;
+  color: #8A2D3E;
+}
+
+.div-7 {
+  position: relative;
+  height: 170px;
+  background: #E3EEF8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: #52627A;
+}
+
+.span-4 {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #E3EEF8;
+  color: #2F4A68;
+}
+
+.div-8 {
+  position: relative;
+  height: 170px;
+  background: #FBE4E6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: #52627A;
+}
+
+.div-9 {
+  position: relative;
+  height: 170px;
+  background: #F3E3C3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: #52627A;
+}
+.btn-primary a{
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+}
+.btn-secondary a{
+  color: #2F4A68;
+  text-decoration: none;
+  font-size: 18px;
+}

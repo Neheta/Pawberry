@@ -1,0 +1,92 @@
+/* Page-specific styles: Application review */
+
+.div-1 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding: 12px 0;
+  border-top: 1px solid #F1E7DC;
+}
+
+.div-2 {
+  flex: 0 0 200px;
+  font-size: 16px;
+  color: #52627A;
+}
+
+.div-3 {
+  flex: 1 1 240px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.div-4 {
+  margin-top: 8px;
+  padding: 16px;
+  border-radius: 14px;
+  background: #FFFBF5;
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.section-1 {
+  box-sizing: border-box;
+  background: #E3EEF8;
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.div-5 {
+  flex: 0 0 76px;
+  height: 76px;
+  border-radius: 16px;
+  background: #F3D9B9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: #52627A;
+  text-align: center;
+}
+
+.div-6 {
+  font-size: 16px;
+  color: #52627A;
+  margin-top: 4px;
+}
+
+.section-2 {
+  box-sizing: border-box;
+  background: #FFFFFF;
+  border: 1px solid #F1E7DC;
+  border-radius: 20px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.a-1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  border: 1px solid #8A2D3E;
+  color: #8A2D3E;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.a-2 {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+}

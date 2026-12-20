@@ -1,0 +1,247 @@
+
+.div-1 {
+  flex: 1 1 200px;
+  box-sizing: border-box;
+  padding: 22px;
+  border-radius: 20px;
+  background: #FBE4E6;
+}
+
+.div-2 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 44px;
+  line-height: 1;
+}
+
+.div-3 {
+  margin-top: 8px;
+  font-size: 18px;
+  color: #52627A;
+}
+
+.div-4 {
+  flex: 1 1 200px;
+  box-sizing: border-box;
+  padding: 22px;
+  border-radius: 20px;
+  background: #E3EEF8;
+}
+
+.div-5 {
+  flex: 1 1 200px;
+  box-sizing: border-box;
+  padding: 22px;
+  border-radius: 20px;
+  background: #FFF0D6;
+}
+
+.div-6 {
+  flex: 1 1 200px;
+  box-sizing: border-box;
+  padding: 22px;
+  border-radius: 20px;
+  background: #FFFFFF;
+}
+
+.section-1 {
+  flex: 3 1 440px;
+  min-width: 0;
+  box-sizing: border-box;
+  background: #FFFFFF;
+  border: 1px solid #F1E7DC;
+  border-radius: 20px;
+  padding: 24px;
+}
+
+.div-7 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.a-1 {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.div-8 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid #F1E7DC;
+}
+
+.div-9 {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #D9D6EE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 22px;
+}
+
+.div-10 {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+.span-1 {
+  background: #FFF0D6;
+  color: #7A4B00;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.div-11 {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #D9D6EE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 22px;
+}
+
+.div-12 {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #D9D6EE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 22px;
+}
+
+.div-13 {
+  flex: 2 1 320px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.div-14 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  border-top: 1px solid #F1E7DC;
+}
+
+.label-1 {
+  flex: 1;
+  font-size: 18px;
+}
+
+.section-2 {
+  box-sizing: border-box;
+  background: #FBE4E6;
+  border-radius: 20px;
+  padding: 24px;
+}
+
+.p-1 {
+  margin: 0 0 14px;
+  font-size: 16px;
+  color: #52627A;
+}
+
+.div-15 {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid #F3C9CF;
+  font-size: 15px;
+}
+
+.span-2 {
+  color: red;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.a-2 {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  box-sizing: border-box;
+  margin-top: 12px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: #2F4A68;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.div-16 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.div-17 {
+  flex: 1 1 260px;
+  box-sizing: border-box;
+  background: #FFFFFF;
+  border: 1px solid #F1E7DC;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.div-18 {
+  height: 120px;
+  background: #F3D9B9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: #52627A;
+}
+
+.div-19 {
+  padding: 16px;
+}
+
+.div-20 {
+  font-size: 18px;
+  color: #52627A;
+  margin-top: 8px;
+}
+
+.div-21 {
+  height: 120px;
+  background: #D9D6EE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: #52627A;
+}
+
+.div-22 {
+  height: 120px;
+  background: #E8D5C4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: #52627A;
+}

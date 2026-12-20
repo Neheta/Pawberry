@@ -1,183 +1,181 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pawberry · Pet adoption</title>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff dashboard · Pawberry Shelter Staff</title>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="index.css">
 </head>
 <body>
-  <div id="site-header"></div>
-
-  <!-- Big pink top section -->
-  <section class="home-hero">
-    <div class="page-width">
+<div class="app">
+  <header class="site-header">
+     <a href="index.html" class="brand">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#FBE4E6"></circle><ellipse cx="16" cy="20" rx="5" ry="4" fill="#2F4A68"></ellipse><circle cx="9.5" cy="15" r="2.2" fill="#2F4A68"></circle><circle cx="13" cy="10.5" r="2.2" fill="#2F4A68"></circle><circle cx="18.5" cy="10.5" r="2.2" fill="#2F4A68"></circle><circle cx="22.5" cy="15" r="2.2" fill="#2F4A68"></circle></svg>
+      <span class="brand-name">Pawberry</span>
+    </a>
+    <div class="header-actions">
+      <span class="role-badge">Shelter staff</span>
+      <span class="avatar">SM</span>
+    </div>
+  </header>
+  <div class="layout">
+    <nav aria-label="Staff sections" class="sidebar">
+        <a href="index.html" class="nav-link is-active">Dashboard</a>
+        <a href="pets.html" class="nav-link">Pets</a>
+        <a href="applications.html" class="nav-link">Applications</a>
+        <a href="vaccinations.html" class="nav-link">Vaccinations</a>
+        <a href="care-log.html" class="nav-link">Care log</a>
+        <a href="health-updates.html" class="nav-link">Health updates</a>
+    </nav>
+    <main class="main-content main-content-lg-gap">
       <div>
-        <span class="little-tag">A LITTLE LOVE. A WHOLE NEW LIFE.</span>
-        <h1>Your new best friend is waiting.</h1>
-        <p class="serif-italic">Let love find its way home.</p>
-        <p class="light-text" style="max-width: 460px; margin-bottom: 26px;">
-          Big personalities. Little paws. A lifetime of love. Meet adoptable pets near you and find the one who makes your world a little brighter.
-        </p>
-        <div class="row">
-          <a class="button" href="match-quiz.html">Meet your match <span id="arrow-one"></span></a>
-          <a class="button button-white" href="#how-it-works">How adoption works</a>
-        </div>
-        <p class="small-text" style="margin-top: 26px;">♡ A better life for them. A fuller life for you.</p>
+        <h1 class="page-title">Good morning, Sara.</h1>
+        <p class="page-subtitle">Here's how your pets are doing today.</p>
       </div>
-      <div class="hero-picture-holder">
-        <img class="hero-picture" src="images/dog-and-cat.jpg" alt="A golden retriever and a kitten sitting together">
-        <div class="hero-round-badge">ADOPT<br>LOVE ♡</div>
-        <div class="hero-note">
-          <div class="bold-text">Small paws.</div>
-          <div class="small-text light-text">Big paw-sibilities!</div>
-        </div>
+      <div class="u-div-1">
+          <div class="div-1">
+            <div class="div-2">18</div>
+            <div class="div-3">Pets in care</div>
+          </div>
+          <div class="div-4">
+            <div class="div-2">5</div>
+            <div class="div-3">Pending applications</div>
+          </div>
+          <div class="div-5">
+            <div class="div-2">2</div>
+            <div class="div-3">Vaccines due</div>
+          </div>
+          <div class="div-6">
+            <div class="div-2">11</div>
+            <div class="div-3">Today's care tasks left</div>
+          </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Quick search -->
-  <section class="search-strip">
-    <div class="page-width">
-      <h4>Your perfect match is closer than you think.</h4>
-      <form class="search-box" id="search-form">
-        <div class="search-field">
-          <label for="search-kind">I'm looking for</label>
-          <select id="search-kind">
-            <option value="Dogs & cats">Dogs &amp; cats</option>
-            <option value="Dog">Dogs</option>
-            <option value="Cat">Cats</option>
-            <option value="Rabbit">Rabbits</option>
-            <option value="Any">Any pet</option>
-          </select>
-        </div>
-        <div class="search-field">
-          <label for="search-place">Near me</label>
-          <input type="text" id="search-place" placeholder="Enter city or ZIP code">
-        </div>
-        <div class="search-field">
-          <label for="search-age">Age</label>
-          <select id="search-age">
-            <option value="Any age">Any age</option>
-            <option value="Baby">Baby</option>
-            <option value="Young">Young</option>
-            <option value="Adult">Adult</option>
-            <option value="Senior">Senior</option>
-          </select>
-        </div>
-        <button class="button" type="submit">Search pets <span id="arrow-two"></span></button>
-      </form>
-    </div>
-  </section>
-
-  <!-- Pets -->
-  <section style="padding: 30px 0 20px;">
-    <div class="page-width">
-      <div class="eyebrow">A few faces you'll fall for</div>
-      <div class="row-between" style="margin-bottom: 18px;">
-        <h2>Meet your maybe-forever.</h2>
-        <a class="button button-blue button-small" href="find-a-pet.html">Browse all pets ↗</a>
-      </div>
-      <div class="grid-three" id="featured-pets"></div>
-      <p class="small-text light-text" style="text-align: center; margin-top: 20px;">Every pet has a story. You could be their next chapter.</p>
-    </div>
-  </section>
-
-  <!-- How it works -->
-  <section class="how-it-works" id="how-it-works">
-    <div class="page-width">
-      <div class="eyebrow">A new beginning, made simple</div>
-      <h2 style="margin-bottom: 40px;">A few small steps. A life-changing bond.</h2>
-      <div class="grid-three">
-        <div class="step-card">
-          <span class="number-circle">01</span>
-          <h4>Find your kind of best friend</h4>
-          <p class="small-text light-text">Explore pets by personality, age, and location. There's a little someone for everyone.</p>
-        </div>
-        <div class="step-card">
-          <span class="number-circle pink">02</span>
-          <h4>Say hello, in real life</h4>
-          <p class="small-text light-text">Connect with their shelter, ask your questions, and arrange a no-pressure meet-and-greet.</p>
-        </div>
-        <div class="step-card">
-          <span class="number-circle">03</span>
-          <h4>Make it forever</h4>
-          <p class="small-text light-text">Your shelter will guide you through adoption, so you can focus on the happy part.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Happy tails story -->
-  <section class="story" id="happy-tails">
-    <div class="page-width">
-      <img src="images/maya-and-teddy.jpg" alt="Maya hugging her dog Teddy in a garden">
-      <div>
-        <div class="eyebrow">Happy tails, new beginnings</div>
-        <h2>Sometimes, they find you.</h2>
-        <blockquote>“I thought I was giving him a home. Turns out, he was giving me one.”</blockquote>
-        <p class="light-text">A quiet first meeting. One very wiggly tail. And just like that, Maya and Teddy found their kind of forever.</p>
-        <p class="bold-text" style="margin: 14px 0 0;">Maya &amp; Teddy</p>
-        <p class="small-text light-text">A little rescue. A whole lot of love.</p>
-        <a class="bold-text" href="find-a-pet.html">More happy tails ↗</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Call to action -->
-  <section>
-    <div class="page-width">
-      <div class="call-to-action">
-        <div>
-          <div class="eyebrow">Their next chapter starts with you</div>
-          <h2 style="font-size: 32px;">A little space in your home.<br>A whole lot of love in your life.</h2>
-          <p class="small-text light-text" style="margin-top: 30px;">Your best friend is out there. Let's help you find each other.</p>
-        </div>
-        <div style="text-align: center;">
-          <a class="button" href="match-quiz.html" style="padding: 14px 30px;">Find my best friend →</a>
-          <p class="small-text" style="margin-top: 14px;"><a href="pet-boarding.html">Not ready? Explore fostering ↗</a></p>
+      <div class="u-div-2">
+        <section class="section-1">
+          <div class="div-7">
+            <h2 class="section-title">Applications waiting</h2>
+            <a href="applications.html" class="a-1">View all</a>
+          </div>
+            <div class="div-8">
+              <div class="div-9">M</div>
+              <div class="div-10">
+                <div class="u-div-3">Ayesha Rahman</div>
+                <div class="u-div-4">Applying for Milo · 2 days ago</div>
+              </div>
+              <span class="span-1">Pending</span>
+              <a href="application-review.html" class="u-a-1">Review</a>
+            </div>
+            <div class="div-8">
+              <div class="div-11">L</div>
+              <div class="div-10">
+                <div class="u-div-3">Tanvir Hasan</div>
+                <div class="u-div-4">Applying for Luna · 3 days ago</div>
+              </div>
+              <span class="span-1">Pending</span>
+              <a href="application-review.html" class="u-a-1">Review</a>
+            </div>
+            <div class="div-8">
+              <div class="div-12">C</div>
+              <div class="div-10">
+                <div class="u-div-3">Nusrat Jahan</div>
+                <div class="u-div-4">Applying for Clover · 4 days ago</div>
+              </div>
+              <span class="span-1">Pending</span>
+              <a href="application-review.html" class="u-a-1">Review</a>
+            </div>
+            <div class="div-8">
+              <div class="div-9">M</div>
+              <div class="div-10">
+                <div class="u-div-3">Imran Khan</div>
+                <div class="u-div-4">Applying for Milo · 5 days ago</div>
+              </div>
+              <span class="span-1">Pending</span>
+              <a href="application-review.html" class="u-a-1">Review</a>
+            </div>
+        </section>
+        <div class="div-13">
+          <section class="card">
+            <div class="div-7">
+              <h2 class="section-title">Today's care</h2>
+              <a href="care-log.html" class="a-1">Open log</a>
+            </div>
+              <div class="div-14">
+                <input type="checkbox" id="t1" checked class="checkbox">
+                <label for="t1" class="label-1">Morning feeding · Milo</label>
+                <span class="u-span-1">8:00</span>
+              </div>
+              <div class="div-14">
+                <input type="checkbox" id="t2" checked class="checkbox">
+                <label for="t2" class="label-1">Morning feeding · Luna</label>
+                <span class="u-span-1">8:15</span>
+              </div>
+              <div class="div-14">
+                <input type="checkbox" id="t3" class="checkbox">
+                <label for="t3" class="label-1">Antibiotics · Clover</label>
+                <span class="u-span-1">9:00</span>
+              </div>
+              <div class="div-14">
+                <input type="checkbox" id="t4" class="checkbox">
+                <label for="t4" class="label-1">Yard exercise · Milo</label>
+                <span class="u-span-1">11:00</span>
+              </div>
+              <div class="div-14">
+                <input type="checkbox" id="t5" class="checkbox">
+                <label for="t5" class="label-1">Evening feeding · all pets</label>
+                <span class="u-span-1">17:30</span>
+              </div>
+          </section>
+          <section class="section-2">
+            <h2 class="u-h2-1" style="font-size: 28px; color: red;">Vaccines overdue</h2>
+            <p class="p-1">2 pets need a booster this week.</p>
+              <div class="div-15">
+                <span class="u-span-2">Luna</span>
+                <span class="span-2">FVRCP booster · due 3 days ago</span>
+              </div>
+              <div class="div-15">
+                <span class="u-span-2">Biscuit</span>
+                <span class="span-2">Rabies · due today</span>
+              </div>
+            <a href="vaccinations.html" class="a-2">Open vaccination records</a>
+          </section>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Big footer -->
-  <footer class="site-footer big-footer" id="about-us">
-    <div class="page-width" style="display: block;">
-      <div class="footer-columns">
-        <div>
-          <h3 style="font-size: 24px;">pawberry</h3>
-          <p>Good hearts. Happy tails.<br>Helping love find its way home.</p>
+      <section>
+        <div class="div-16">
+          <h2 class="section-title">Recent health updates</h2>
+          <a href="health-updates.html" class="a-1">See timeline</a>
         </div>
-        <div>
-          <h4>Find your friend</h4>
-          <a href="find-a-pet.html?kind=Dog">Adopt a dog</a>
-          <a href="find-a-pet.html?kind=Cat">Adopt a cat</a>
-          <a href="find-a-pet.html?kind=Rabbit">Other little companions</a>
+        <div class="u-div-1">
+            <div class="div-17">
+              <div class="div-18"><img src="" alt=""></div>
+              <div class="div-19">
+                <div class="u-div-3">Milo</div>
+                <div class="u-div-5">Eating well and walking without a limp.</div>
+                <div class="div-20">Today, 10:20</div>
+              </div>
+            </div>
+            <div class="div-17">
+              <div class="div-21"><img src="" alt=""></div>
+              <div class="div-19">
+                <div class="u-div-3">Luna</div>
+                <div class="u-div-5">Calm after her dental check.</div>
+                <div class="div-20">Yesterday, 16:45</div>
+              </div>
+            </div>
+            <div class="div-17">
+              <div class="div-22"><img src="" alt=""></div>
+              <div class="div-19">
+                <div class="u-div-3">Clover</div>
+                <div class="u-div-5">Weight steady at 1.4 kg.</div>
+                <div class="div-20">Yesterday, 09:10</div>
+              </div>
+            </div>
         </div>
-        <div>
-          <h4>A little guidance</h4>
-          <a href="#how-it-works">How adoption works</a>
-          <a href="#" id="faq-link">Adoption FAQs</a>
-          <a href="#happy-tails">Happy tails</a>
-        </div>
-        <div>
-          <h4>Let's do good</h4>
-          <a href="#" id="about-link">About Pawberry</a>
-          <a href="sign-in.html?role=staff">For shelters &amp; rescues</a>
-          <a href="mailto:support@pawberry.com">Get in touch</a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© 2026 Pawberry. Made for a world with more wagging tails.</span>
-        <span><a href="#" onclick="showPolicy('Privacy policy'); return false;">Privacy policy</a><a href="#" onclick="showPolicy('Terms of use'); return false;">Terms of use</a></span>
-      </div>
-    </div>
-  </footer>
-
-  <script src="js/data.js"></script>
-  <script src="js/common.js"></script>
-  <script src="js/home.js"></script>
+      </section>
+    </main>
+  </div>
+</div>
 </body>
 </html>
